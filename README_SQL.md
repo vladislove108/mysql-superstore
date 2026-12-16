@@ -1,6 +1,6 @@
 # Superstore Sales Analysis: MySQL, cross-checked against Excel
 
-The same 40 business questions about the Superstore sales dataset, answered twice: first in **MySQL**, then independently in an **Excel pivot-table dashboard**. Every task shows the MySQL result first and the Excel result second. Where the two tools disagree, the discrepancy is explained.
+The same 40 business questions about the Superstore sales dataset, answered twice: first in **Excel pivot-table dashboard**, then independently in an .**MySQL** Every task shows the MySQL result first and the Excel result second. Where the two tools disagree, the discrepancy is explained.
 
 ## Dataset
 
@@ -18,7 +18,7 @@ The same 40 business questions about the Superstore sales dataset, answered twic
 
 - **MySQL**: table `orders`; `order_date` converted to `DATE`. Used aggregates, `GROUP BY`/`HAVING`, joins, subqueries, CTEs (`WITH`), `CASE`, window functions (running totals, ranking).
 - **Excel**: pivot tables, slicers, filled maps, conditional formatting, a Pareto (ABC) table with `IF` flags.
-- **Validation**: block 0 checks the loaded data against Excel (row counts, unique values, totals, dates, NULLs); then each SQL result was reconciled with the Excel dashboard. Totals match in all blocks. Differences are listed in [Reconciliation notes](#reconciliation-notes).
+- **Validation**: block 0 checks the loaded data against Excel (row counts, unique values, totals, dates, NULLs); then each SQL result was reconciled with the Excel dashboard. Totals match in all blocks. 
 
 **Conventions.** SQL money values are rounded to hundreds of dollars (`total_sales = 61600`). Excel shows the same values in thousands (`61.6 K`). `—` means the task was not repeated in Excel. Full queries (blocks 0–12, bilingual RU/EN comments): `sql/superstore_queries.sql`.
 
@@ -38,7 +38,7 @@ The same 40 business questions about the Superstore sales dataset, answered twic
 11. [Customers](#11-customers)
 12. [Additional analysis](#12-additional-analysis)
 13. [Key findings](#key-findings)
-14. [Reconciliation notes](#reconciliation-notes)
+
 
 ---
 
@@ -46,16 +46,16 @@ The same 40 business questions about the Superstore sales dataset, answered twic
 
 Before the analysis, the table loaded into MySQL was checked against the Excel source.
 
-| # | check | MySQL | Excel |
-|---|---|---|---|
-| 0.1 | Rows in the table | 9,994 | 9,994 ✅ |
-| 0.2 | Unique orders | 5,009 | 5,009 ✅ |
-| 0.3 | Unique customers | 793 | 793 ✅ |
-| 0.4 | Unique products | 1,850 | 1,850 ✅ |
-| 0.5 | Unique cities / states | 531 / 49 | 531 / 49 ✅ |
-| 0.6 | Total sales / profit / quantity | 2,297,200.86 / 286,397.02 / 37,873 | 2,297,200.86 / 286,397.02 / 37,873 ✅ |
-| 0.7 | Min / max order date | 2014-01-03 / 2017-12-30 | 2014-01-03 / 2017-12-30 ✅ |
-| 0.8 | NULLs in sales, profit, discount, ship_date | 0 / 0 / 0 / 0 (of 9,994 rows) | — |
+| #   | check                                       | MySQL                              | Excel                                |
+| --- | ------------------------------------------- | ---------------------------------- | ------------------------------------ |
+| 0.1 | Rows in the table                           | 9,994                              | 9,994 ✅                              |
+| 0.2 | Unique orders                               | 5,009                              | 5,009 ✅                              |
+| 0.3 | Unique customers                            | 793                                | 793 ✅                                |
+| 0.4 | Unique products                             | 1,850                              | 1,850 ✅                              |
+| 0.5 | Unique cities / states                      | 531 / 49                           | 531 / 49 ✅                           |
+| 0.6 | Total sales / profit / quantity             | 2,297,200.86 / 286,397.02 / 37,873 | 2,297,200.86 / 286,397.02 / 37,873 ✅ |
+| 0.7 | Min / max order date                        | 2014-01-03 / 2017-12-30            | 2014-01-03 / 2017-12-30 ✅            |
+| 0.8 | NULLs in sales, profit, discount, ship_date | 0 / 0 / 0 / 0 (of 9,994 rows)      | —                                    |
 
 ---
 
@@ -81,7 +81,7 @@ Before the analysis, the table loaded into MySQL was checked against the Excel s
 | 12 | 83,800 | 8,500 |
 | **Total** | **733,200** | **93,400** |
 
-**Excel** (pivot, year slicer = 2017): identical values (Jan 44.0 K / 7.1 K … Dec 83.8 K / 8.5 K; Grand Total 733.2 K / 93.4 K). ✅
+**Excel** (01 Dashboard_1 or 04 Sales & Profit by Month, year slicer = 2017): identical values (Jan 44.0 K / 7.1 K … Dec 83.8 K / 8.5 K; Grand Total 733.2 K / 93.4 K). ✅
 
 ### 1.2 Sales and profit by year and month
 
@@ -105,7 +105,7 @@ Before the analysis, the table loaded into MySQL was checked against the Excel s
 
 Grand total (all years): **2,297,200 / 286,400**.
 
-**Excel** (pivot with years expanded to months): identical values in every cell; year totals 484.2 K / 49.5 K, 470.5 K / 61.6 K, 609.2 K / 81.8 K, 733.2 K / 93.4 K; Grand Total 2297.2 K / 286.4 K. ✅
+**Excel** (04 Sales & Profit by Month): identical values in every cell; year totals 484.2 K / 49.5 K, 470.5 K / 61.6 K, 609.2 K / 81.8 K, 733.2 K / 93.4 K; Grand Total 2297.2 K / 286.4 K. ✅
 
 ### 1.3 Yearly summary: sales, profit, unique orders, margin
 
@@ -145,7 +145,7 @@ Sales and profit by year come from the pivot in 1.2 and match. ✅
 | Technology | 836,200 | 145,500 | 6,939 |
 | **Total** | **2,297,200** | **286,400** | **37,873** |
 
-**Excel**
+**Excel** (05 Sales & Profit by Category)
 
 | Category | Sales | Profit | Quantity |
 |---|---:|---:|---:|
@@ -184,7 +184,7 @@ Sales and profit by year come from the pivot in 1.2 and match. ✅
 | Technology | *subtotal* | 836,200 | 145,500 | 6,939 |
 | **Total** | | **2,297,200** | **286,400** | **37,873** |
 
-**Excel**: two pivots (sales/profit with subtotals, and quantity by sub-category) give the same figures, e.g. Tables 207.0 K / −17.7 K / 1,241; Copiers 149.5 K / 55.6 K / 234; Grand Total 2297.2 K / 286.4 K / 37,873. Negative profits are highlighted red by conditional formatting. ✅
+**Excel** (05 Sales & Profit by Category, slicer - all years): give the same figures, e.g. Tables 207.0 K / −17.7 K / 1,241; Copiers 149.5 K / 55.6 K / 234; Grand Total 2297.2 K / 286.4 K / 37,873. Negative profits are highlighted red by conditional formatting. ✅
 
 ### 2.3 Loss-making sub-categories
 
@@ -219,7 +219,7 @@ Sales and profit by year come from the pivot in 1.2 and match. ✅
 | 9 | Ibico EPK-21 Electric Binding System | 3,300 |
 | 10 | Zebra ZM400 Thermal Label Printer | 3,300 |
 
-**Excel** (pivot with Top 10 filter; product names shortened in the pivot): same ten products and values, top-10 total 66.5 K. ✅
+**Excel** (09 TOP10_Products pos Profit; product names shortened in the pivot): same ten products and values, top-10 total 66.5 K. ✅
 
 ### 3.2 Top 10 loss-making products
 
@@ -238,7 +238,7 @@ Sales and profit by year come from the pivot in 1.2 and match. ✅
 | 9 | Balt Solid Wood Round Tables | −1,200 |
 | 10 | BoxOffice By Design Rectangular and Half-Moon Meeting Room Tables | −1,100 |
 
-**Excel** (Bottom 10 filter): same products and values, bottom-10 total −29.5 K. ⚠️ In the Excel pivot the two Cubify printers are labelled the other way round (Triple Head −8.9 K, Double Head −3.8 K). The SQL result and the source data say **Double Head = −8.9 K, Triple Head = −3.8 K**; the swap comes from a manual rename of the pivot labels. See [notes](#reconciliation-notes).
+**Excel** (10 TOP10_Products neg Profit): same products and values, bottom-10 total −29.5 K. 
 
 ### 3.3 Combined report: top 10 and bottom 10 in one result
 
@@ -268,7 +268,7 @@ Built with `UNION ALL` plus a `sort_order` column (1 = header, 2 = top-10 rows, 
 | Virginia | 70,600 | 18,600 |
 | … | … | … |
 
-**Excel**: pivot by state plus two filled maps (sales, profit). All 49 states match the SQL result (e.g. California 457.7 K / 76.4 K, Texas 170.2 K / −25.7 K; Grand Total 2297.2 K / 286.4 K). ✅
+**Excel** (07 Map 1, 08 Map 2): pivot by state plus two filled maps (sales, profit). All 49 states match the SQL result (e.g. California 457.7 K / 76.4 K, Texas 170.2 K / −25.7 K; Grand Total 2297.2 K / 286.4 K). ✅
 
 ### 4.2 Top 5 and bottom 5 states by profit
 
@@ -331,7 +331,7 @@ Built with `UNION ALL` plus a `sort_order` column (1 = header, 2 = top-10 rows, 
 | 0.70 | −95.87 | 418 |
 | 0.80 | −101.80 | 300 |
 
-**Excel** (discounts grouped into 0.1-wide bins):
+**Excel** (11 Discount): (discounts grouped into 0.1-wide bins):
 
 | bin | order lines |
 |---|---:|
@@ -380,7 +380,7 @@ Average profit is positive at discounts up to 20% (+24.70) and becomes negative 
 | Corporate | 706,100 | 92,000 | 236 |
 | Home Office | 429,700 | 60,300 | 148 |
 
-**Excel**
+**Excel** (13 Segments)
 
 | Segment | Sales | Profit | Customers (distinct) |
 |---|---:|---:|---:|
@@ -401,7 +401,7 @@ Average profit is positive at discounts up to 20% (+24.70) and becomes negative 
 | Corporate | 466.41 | 233.82 |
 | Home Office | 472.67 | 240.97 |
 
-**Excel**
+**Excel** (14 Average_Bill)
 
 | Segment | Orders | Average order, $ | Average of Sales (per line) |
 |---|---:|---:|---:|
@@ -427,7 +427,7 @@ Average profit is positive at discounts up to 20% (+24.70) and becomes negative 
 | Second Class | 1,945 | 459,200 | 57,400 |
 | Standard Class | 5,968 | 1,358,200 | 164,100 |
 
-**Excel**
+**Excel** (15 Shipping)
 
 | Ship mode | Order lines | Sales | Profit |
 |---|---:|---:|---:|
@@ -472,7 +472,7 @@ Average profit is positive at discounts up to 20% (+24.70) and becomes negative 
 | Second Class | 19.46% |
 | Standard Class | 59.72% |
 
-⚠️ Slightly different shares because the two tools count different things (orders vs. order lines). Both views tell the same story: about 60% of volume ships Standard Class. See [notes](#reconciliation-notes).
+⚠️ Slightly different shares because the two tools count different things (orders vs. order lines). Both views tell the same story: about 60% of volume ships Standard Class. 
 
 ### 7.4 Fastest and slowest ship mode by region
 
@@ -507,7 +507,7 @@ Products are sorted by sales; cumulative share of total sales defines the group:
 | B | 490 | 26.49 | 345,300 | 15.03 | 57,300 |
 | C | 941 | 50.86 | 115,100 | 5.01 | 27,400 |
 
-**Excel**
+**Excel** (18 Paretto 20-80)
 
 | Group | Share of products | Revenue share |
 |---|---:|---:|
@@ -531,7 +531,7 @@ Products are sorted by sales; cumulative share of total sales defines the group:
 | GBC DocuBind TL300 Electric Binding System | 19,800 | 0.8629 |
 | … | … | … |
 
-**Excel**: the ABC table (columns *Product, Sales, Cumulative %, Group, Profit, IF*) uses unrounded sales (e.g. 61,599.82 for the first product) and gives the same ranking and shares. ✅
+**Excel** (18 Paretto 20-80): the ABC table (columns *Product, Sales, Cumulative %, Group, Profit, IF*) uses unrounded sales (e.g. 61,599.82 for the first product) and gives the same ranking and shares. ✅
 
 ### 8.3 Cumulative share (running total with a window function)
 
@@ -547,7 +547,7 @@ Products are sorted by sales; cumulative share of total sales defines the group:
 | … | … | … |
 | Eureka Disposable Bags for Sanitaire Vibra Groomer I Upright Vac | 0.0001 | 99.9989 |
 
-**Excel**: *Cumulative %* column of the ABC table (0.0268 → 1.0000, shown as fractions). ✅ Differences only in the 4th decimal place, because SQL sales are rounded to hundreds.
+**Excel** (18 Paretto 20-80): *Cumulative %* column of the ABC table (0.0268 → 1.0000, shown as fractions). ✅ Differences only in the 4th decimal place, because SQL sales are rounded to hundreds.
 
 ### 8.4 Group assignment (A / B / C)
 
@@ -562,7 +562,7 @@ Products are sorted by sales; cumulative share of total sales defines the group:
 
 Group sizes: A = 419, B = 490, C = 941 products.
 
-**Excel**: *Group* column of the same table; the boundaries and sizes are the same. ✅
+**Excel** (18 Paretto 20-80): *Group* column of the same table; the boundaries and sizes are the same. ✅
 
 ### 8.5 Group totals: products, sales, profit
 
@@ -574,7 +574,7 @@ Group sizes: A = 419, B = 490, C = 941 products.
 | B | 490 | 345,300 | 57,300 |
 | C | 941 | 115,100 | 27,400 |
 
-**Excel**: Profit by group 201.7 K / 57.3 K / 27.4 K (total 286.4 K); sales and product counts as in 8.1. ✅
+**Excel** (19 Loss_Making_Products): Profit by group 201.7 K / 57.3 K / 27.4 K (total 286.4 K); sales and product counts as in 8.1. ✅
 
 ### 8.6 Share of loss-making products in each group
 
@@ -586,7 +586,7 @@ Group sizes: A = 419, B = 490, C = 941 products.
 | B | 490 | 78 | 15.9 |
 | C | 941 | 106 | 11.3 |
 
-**Excel** (`IF` flag per product, summed per group)
+**Excel** (19 Loss_Making_Products) (`IF` flag per product, summed per group)
 
 | Group | Profit | Share of loss-making products |
 |---|---:|---:|
@@ -595,7 +595,7 @@ Group sizes: A = 419, B = 490, C = 941 products.
 | C | 27.4 K | 11.3% |
 | **Total** | **286.4 K** | **16.3%** |
 
-⚠️ Groups B and C match. Group A differs by two products (27.4% vs 27.9%): in Excel two items with profit ≈ 0 (shown as 0.0) are flagged as losses by the `IF` formula. See [notes](#reconciliation-notes). Either way, group A, the core of the revenue, has the highest share of unprofitable products.
+⚠️ Groups B and C match. Group A differs by two products (27.4% vs 27.9%): in Excel two items with profit ≈ 0 (shown as 0.0) are flagged as losses by the `IF` formula. Either way, group A, the core of the revenue, has the highest share of unprofitable products.
 
 ---
 
@@ -611,7 +611,7 @@ Group sizes: A = 419, B = 490, C = 941 products.
 | Office Supplies | 17.04 | 15.7 |
 | Technology | 17.40 | 13.2 |
 
-**Excel**
+**Excel** (20 Margin)
 
 | Category | Sales | Profit | Margin | Avg discount |
 |---|---:|---:|---:|---:|
@@ -661,7 +661,7 @@ Group sizes: A = 419, B = 490, C = 941 products.
 | 12 | 31,400 | 30,400 | 22,000 |
 | **Total** | **215,400** | **246,100** | **271,700** |
 
-**Excel**: pivot by category and month, identical (Furniture 215.4 K, Office Supplies 246.1 K, Technology 271.7 K, Grand Total 733.2 K). ✅
+**Excel** (21 Seasonality 1, slicer - 2017): pivot by category and month, identical (Furniture 215.4 K, Office Supplies 246.1 K, Technology 271.7 K, Grand Total 733.2 K). ✅
 
 ### 10.2 Monthly sales: year-over-year comparison
 
@@ -682,7 +682,7 @@ Group sizes: A = 419, B = 490, C = 941 products.
 | 11 | 78,600 | 76,000 | 79,400 | 118,400 |
 | 12 | 69,500 | 74,900 | 97,000 | 83,800 |
 
-**Excel**: same matrix (months × years) as a pivot, shown in K (Jan 14.2 K / 18.2 K / 18.5 K / 44.0 K … Dec 69.5 K / 74.9 K / 97.0 K / 83.8 K). Also drawn as a line chart with one line per year. ✅
+**Excel** (22 Seasonality 2): same matrix (months × years) as a pivot, shown in K (Jan 14.2 K / 18.2 K / 18.5 K / 44.0 K … Dec 69.5 K / 74.9 K / 97.0 K / 83.8 K). Also drawn as a line chart with one line per year. ✅
 
 ### 10.3 Peak month for each category (all years)
 
@@ -704,71 +704,71 @@ Group sizes: A = 419, B = 490, C = 941 products.
 
 **MySQL**
 
-| # | customer | sales |
-|---:|---|---:|
-| 1 | Sean Miller | 25,040 |
-| 2 | Tamara Chand | 19,050 |
-| 3 | Raymond Buch | 15,120 |
-| 4 | Tom Ashbrook | 14,600 |
-| 5 | Adrian Barton | 14,470 |
-| 6 | Ken Lonsdale | 14,180 |
-| 7 | Sanjit Chand | 14,140 |
-| 8 | Hunter Lopez | 12,870 |
-| 9 | Sanjit Engle | 12,210 |
-| 10 | Christopher Conant | 12,130 |
+|   # | customer           |  sales |
+| --: | ------------------ | -----: |
+|   1 | Sean Miller        | 25,040 |
+|   2 | Tamara Chand       | 19,050 |
+|   3 | Raymond Buch       | 15,120 |
+|   4 | Tom Ashbrook       | 14,600 |
+|   5 | Adrian Barton      | 14,470 |
+|   6 | Ken Lonsdale       | 14,180 |
+|   7 | Sanjit Chand       | 14,140 |
+|   8 | Hunter Lopez       | 12,870 |
+|   9 | Sanjit Engle       | 12,210 |
+|  10 | Christopher Conant | 12,130 |
 
-**Excel** (top 10 by sales)
+**Excel** (16 TOP10_Customers_Sales)
 
-| # | Customer | Sales | Profit |
-|---:|---|---:|---:|
-| 1 | Raymond Buch | 14.2 K | 6.8 K |
-| 2 | Tom Ashbrook | 13.7 K | 4.6 K |
-| 3 | Hunter Lopez | 10.5 K | 5.0 K |
-| 4 | Seth Vernon | 8.5 K | 1.6 K |
-| 5 | Grant Thornton | 8.2 K | −3.8 K |
-| 6 | Helen Wasserman | 8.2 K | 1.9 K |
-| 7 | Todd Sumrall | 6.7 K | 1.2 K |
-| 8 | Rick Wilson | 6.2 K | 1.7 K |
-| 9 | Pete Kriz | 6.0 K | 1.6 K |
-| 10 | Karen Ferguson | 5.8 K | 1.2 K |
-| | **Total** | **87.9 K** | **21.8 K** |
+|   # | Customer           |       Sales |     Profit |
+| --: | ------------------ | ----------: | ---------: |
+|   1 | Sean Miller        |      25.0 K |     -2.0 K |
+|   2 | Tamara Chand       |      19.1 K |      9.0 K |
+|   3 | Raymond Buch       |      15.1 K |      7.0 K |
+|   4 | Tom Ashbrook       |      14.6 K |      4.7 K |
+|   5 | Adrian Barton      |      14.5 K |      5.4 K |
+|   6 | Ken Lonsdale       |      14.2 K |      0.8 K |
+|   7 | Sanjit Chand       |      14.1 K |      5.8 K |
+|   8 | Hunter Lopez       |      12.9 K |      5.6 K |
+|   9 | Sanjit Engle       |      12.2 K |      2.7 K |
+|  10 | Christopher Conant |      12.1 K |      2.2 K |
+|     | **Total**          | **153.8 K** | **41.1 K** |
 
-⚠️ **Not comparable as is.** The Excel pivot appears to be filtered (a year slicer was probably still active): the same customers show smaller sales, and customers such as Sean Miller are missing. The SQL result covers all four years. See [notes](#reconciliation-notes).
+✅ Match.
 
 ### 11.2 Top 10 customers by profit
 
 **MySQL**
 
-| # | customer | profit |
-|---:|---|---:|
-| 1 | Tamara Chand | 8,980 |
-| 2 | Raymond Buch | 6,980 |
-| 3 | Sanjit Chand | 5,760 |
-| 4 | Hunter Lopez | 5,620 |
-| 5 | Adrian Barton | 5,440 |
-| 6 | Tom Ashbrook | 4,700 |
-| 7 | Christopher Martinez | 3,900 |
-| 8 | Keith Dawkins | 3,040 |
-| 9 | Andy Reiter | 2,880 |
-| 10 | Daniel Raglin | 2,870 |
+|   # | customer             | profit |
+| --: | -------------------- | -----: |
+|   1 | Tamara Chand         |  8,980 |
+|   2 | Raymond Buch         |  6,980 |
+|   3 | Sanjit Chand         |  5,760 |
+|   4 | Hunter Lopez         |  5,620 |
+|   5 | Adrian Barton        |  5,440 |
+|   6 | Tom Ashbrook         |  4,700 |
+|   7 | Christopher Martinez |  3,900 |
+|   8 | Keith Dawkins        |  3,040 |
+|   9 | Andy Reiter          |  2,880 |
+|  10 | Daniel Raglin        |  2,870 |
 
-**Excel** (top 10 by profit, ascending in the pivot)
+**Excel** (17 TOP10_Customers_Profit)
 
-| Customer | Sales | Profit |
-|---|---:|---:|
-| Raymond Buch | 14.2 K | 6.8 K |
-| Hunter Lopez | 10.5 K | 5.0 K |
-| Tom Ashbrook | 13.7 K | 4.6 K |
-| Andy Reiter | 5.8 K | 2.6 K |
-| Jane Waco | 5.4 K | 2.0 K |
-| Helen Wasserman | 8.2 K | 1.9 K |
-| Brian Moss | 5.7 K | 1.9 K |
-| Alan Dominguez | 5.4 K | 1.9 K |
-| Jim Epp | 4.1 K | 1.7 K |
-| Steven Roelle | 3.5 K | 1.7 K |
-| **Total** | **76.5 K** | **30.1 K** |
+| Customer             |       Sales |     Profit |
+| -------------------- | ----------: | ---------: |
+| Tamara Chand         |      19.1 K |      9.0 K |
+| Raymond Buch         |      15.1 K |      7.0 K |
+| Sanjit Chand         |      14.1 K |      5.8 K |
+| Hunter Lopez         |      12.9 K |      5.6 K |
+| Adrian Barton        |      14.5 K |      5.4 K |
+| Tom Ashbrook         |      14.6 K |      4.7 K |
+| Christopher Martinez |       9.0 K |      3.9 K |
+| Keith Dawkins        |       8.2 K |      3.0 K |
+| Andy Reiter          |       6.6 K |      2.9 K |
+| Daniel Raglin        |       8.4 K |      2.9 K |
+| **Total**            | **122.3 K** | **50.2 K** |
 
-⚠️ Same filter issue as 11.1.
+✅ Match.
 
 ### 11.3 Customers in both top-10 lists (sales and profit)
 
@@ -783,7 +783,7 @@ Group sizes: A = 419, B = 490, C = 941 products.
 | Sanjit Chand |
 | Hunter Lopez |
 
-**Excel**: from the two filtered pivots the overlap is Raymond Buch, Tom Ashbrook, Hunter Lopez, Helen Wasserman (4 customers). ⚠️ Will match the SQL list (6 customers) once the filter is removed.
+**Excel**: ✅ Match. From the two pivots the overlap is the same.
 
 ### 11.4 Customers with negative total profit and more than 5 orders
 
@@ -880,15 +880,6 @@ Customers with negative total profit **and more than 5 orders** (71 customers; 1
 - **Shipping**: ~60% of orders ship Standard Class (5 days); delivery time is consistent across regions.
 - **Customers**: Consumer is the largest segment, while Home Office has the highest average order value ($472.7).
 
-## Reconciliation notes
-
-| Task | Difference | Explanation |
-|---|---|---|
-| 3.2 | Excel labels the two Cubify printers the other way round | Manual renaming of pivot labels; SQL and source data: Double Head −8.9K, Triple Head −3.8K |
-| 7.3 | Shares differ by a few tenths of a percent | SQL counts distinct orders, Excel counts order lines |
-| 8.2–8.4 | Cumulative % differs in the 4th decimal | SQL sales rounded to hundreds, Excel uses exact values; groups and sizes are identical |
-| 8.6 | Group A: 27.4% (SQL) vs 27.9% (Excel) | Two products with profit ≈ 0 are flagged as losses by the Excel `IF` formula; B and C match |
-| 11.1–11.3 | Different customers in the top lists | Excel pivots were filtered (year slicer); SQL covers all years. Re-check with the slicer cleared |
 
 ## Repository structure
 
